@@ -197,7 +197,7 @@ export const remove = mutation({
 		contentId: v.string(),
 	},
 	handler: async (ctx, args) => {
-		await getAuthenticatedUser(ctx)
+		const user = await getAuthenticatedUser(ctx)
 
 		const content = await ctx.db
 			.query('quizContent')
@@ -206,6 +206,9 @@ export const remove = mutation({
 
 		if (!content) {
 			throw new ConvexError('Quiz not found')
+		}
+		if (content.createdBy !== user._id) {
+			throw new ConvexError('Not authorized to delete this quiz')
 		}
 
 		const sessions = await ctx.db

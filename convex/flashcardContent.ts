@@ -64,7 +64,7 @@ export const remove = mutation({
 		contentId: v.string(),
 	},
 	handler: async (ctx, args) => {
-		await getAuthenticatedUser(ctx)
+		const user = await getAuthenticatedUser(ctx)
 
 		const content = await ctx.db
 			.query('flashcardContent')
@@ -73,6 +73,9 @@ export const remove = mutation({
 
 		if (!content) {
 			throw new ConvexError('Flashcard group not found')
+		}
+		if (content.createdBy !== user._id) {
+			throw new ConvexError('Not authorized to delete this flashcard group')
 		}
 
 		const sessions = await ctx.db
