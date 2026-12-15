@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { fileURLToPath, URL } from 'node:url'
 import contentCollections from '@content-collections/vite'
 import netlify from '@netlify/vite-plugin-tanstack-start'
@@ -7,6 +8,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import viteTsConfigPaths from 'vite-tsconfig-paths'
+import { configDefaults } from 'vitest/config'
 
 const config = defineConfig({
 	resolve: {
@@ -26,6 +28,10 @@ const config = defineConfig({
 		tanstackStart(),
 		viteReact(),
 	],
+	test: {
+		// Convex functions are tested separately with `pnpm test:convex`
+		exclude: [...configDefaults.exclude, 'convex/**'],
+	},
 })
 
 export default config

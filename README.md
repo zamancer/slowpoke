@@ -37,6 +37,7 @@ Set `VITE_CONVEX_URL` and `CONVEX_DEPLOYMENT` in your `.env.local`, or run `npx 
 ### Testing
 ```bash
 pnpm test
+pnpm test:convex   # Convex functions, run against convex-test's in-memory backend
 ```
 
 ### Linting & Formatting
