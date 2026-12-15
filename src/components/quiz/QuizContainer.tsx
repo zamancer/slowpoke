@@ -4,6 +4,7 @@ import { useMutation, useQuery } from 'convex/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useConvexUser } from '@/hooks/useConvexUser'
 import { useQuizVerification } from '@/hooks/useQuizVerification'
+import { getLocalTodayStr } from '@/lib/common/date-common-fns'
 import type { Quiz } from '@/types/content'
 import type {
 	AiVerification,
@@ -430,7 +431,7 @@ export const QuizContainer = ({ quiz }: QuizContainerProps) => {
 		} else {
 			setIsComplete(true)
 			if (sessionId) {
-				completeSession({ sessionId })
+				completeSession({ sessionId, localDate: getLocalTodayStr() })
 			}
 		}
 	}, [
